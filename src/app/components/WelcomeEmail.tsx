@@ -3,139 +3,92 @@ import {
   Container,
   Head,
   Heading,
+  Hr,
   Html,
   Img,
   Link,
-  Row,
+  Preview,
   Section,
   Text,
-  Tailwind,
 } from "@react-email/components";
 import * as React from "react";
+import { SITE } from "../site";
 
-interface SPWelcomeEmailProps {
-  steps?: {
-    id: number;
-    Description: React.ReactNode;
-  }[];
-  links?: string[];
+interface WelcomeEmailProps {
+  problem: string;
+  /** Image address. The sent email uses the attached logo. */
+  logoSrc: string;
 }
 
-const baseUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : "";
+const NEXT_STEPS = [
+  { title: "We reply within 24 hours", text: "You'll get an email from us to set a time." },
+  { title: "We talk for 30 minutes", text: "Walk us through the process that slows you down." },
+  { title: "You get a straight answer", text: "We'll tell you what we would measure first, and whether it's worth fixing." },
+];
 
-const PropDefaults: SPWelcomeEmailProps = {
-  steps: [
-    {
-      id: 1,
-      Description: (
-        <li className="mb-20" key={1}>
-          <strong>Communication.</strong> You should expect a quick response
-          from us in 24 hours or less. Our team is ready to serve and connect
-          with you as soon as possible!
-        </li>
-      ),
-    },
-    {
-      id: 2,
-      Description: (
-        <li className="mb-20" key={2}>
-          <strong>What to expect form our work.</strong> Our focus is to
-          bring the best out of your business. We do this through vision,
-          excellence and integral work!{" "}
-          <Link href={'https://www.shortestpath.org/#values'}>Read over it in detail on our site</Link>.
-        </li>
-      ),
-    },
-    {
-      id: 3,
-      Description: (
-        <li className="mb-20" key={3}>
-          <strong>Need Immediate Help?</strong> Our support team is here for you!
-          If you have any questions or doubts feel free to reach out to our direct line
-          at 650-716-8403.
-        </li>
-      ),
-    },
-  ],
-};
+const INK = "#141414";
+const text: React.CSSProperties = { color: INK, fontSize: "16px", lineHeight: "25px", margin: "0 0 16px" };
+const link: React.CSSProperties = { color: INK, fontWeight: 600, textDecoration: "underline" };
 
-export function WelcomeEmail({
-  steps = PropDefaults.steps,
-}: SPWelcomeEmailProps): JSX.Element {
+export function WelcomeEmail({ problem, logoSrc }: WelcomeEmailProps) {
   return (
-    <Html>
+    <Html lang="en">
       <Head />
-      <Tailwind
-        config={{
-          theme: {
-            extend: {
-              colors: {
-                brand: "#2250f4",
-                offwhite: "#fafbfb",
-              },
-              spacing: {
-                0: "0px",
-                20: "20px",
-                45: "45px",
-              },
-            },
-          },
-        }}
-      >
-        <Body className="bg-offwhite text-base font-sans">
-          <Img
-            src={`${baseUrl}/logo-letters.png`}
-            width="110"
-            height="75"
-            alt="Shortest Path Logo"
-            className="mx-auto my-20"
-          />
-          <Container className="bg-white p-45">
-            <Heading className="text-center my-0 leading-8 text-3xl font-bold">
-              Welcome to ShortestPath
+      <Preview>We&apos;ll reply within 24 hours to set a time.</Preview>
+      <Body style={{ backgroundColor: "#E6E8EA", fontFamily: "Arial, Helvetica, sans-serif", margin: 0, padding: "32px 12px" }}>
+        <Container style={{ backgroundColor: "#FFFFFF", maxWidth: "560px" }}>
+          <Section style={{ backgroundColor: INK, padding: "24px 32px" }}>
+            <Img src={logoSrc} width="43" height="32" alt="Shortest Path" style={{ color: "#FFFFFF" }} />
+          </Section>
+
+          <Section style={{ padding: "32px" }}>
+            <Heading as="h1" style={{ color: INK, fontSize: "28px", lineHeight: "34px", letterSpacing: "-0.5px", margin: "0 0 16px" }}>
+              Thanks for reaching out
             </Heading>
-            <Section>
-              <Row>
-                <Text className="text-base">
-                  Thank you for connecting with us! We&apos;re
-                  delighted to welcome you to the ShortestPath Consulting
-                  community where we help businesses thrive and scale.
-                </Text>
-
-                <Text className="text-base">
-                  Here&apos;s what to expect next:
-                </Text>
-              </Row>
-            </Section>
-
-            <ul>{steps?.map(({ Description }) => Description)}</ul>
-            <Section>
-              <Row>
-                <Text className="text-base">
-                  We believe Shortest Path Consulting will help you achieve your software goals, and were here to assis you every step of the way.
-                </Text>
-                <Text className="text-base">
-                  Thank you for joining us! Were excited to see what you&apos;ll achieve.
-                </Text>
-                <Text className="text-base">
-                  Warm regards,<br />
-                  The ShortestPath Team
-                </Text>
-              </Row>
-            </Section>
-          </Container>
-
-          <Container className="mt-20">
-            <Section>
-            </Section>
-            <Text className="text-center text-gray-400 mb-45">
-              Shortest Path Consulting, San Francisco, CA
+            <Text style={text}>
+              We received your request for a call. You told us the closest match
+              is: <strong>{problem}</strong>.
             </Text>
-          </Container>
-        </Body>
-      </Tailwind>
+
+            <Heading as="h2" style={{ color: INK, fontSize: "18px", lineHeight: "25px", margin: "28px 0 12px" }}>
+              What happens next
+            </Heading>
+            {NEXT_STEPS.map((step) => (
+              <Text key={step.title} style={{ ...text, borderLeft: "3px solid #FF4F00", paddingLeft: "14px" }}>
+                <strong>{step.title}</strong>
+                <br />
+                {step.text}
+              </Text>
+            ))}
+
+            <Text style={{ ...text, marginTop: "28px" }}>
+              Before we talk, you can read{" "}
+              <Link href="https://www.shortestpath.org/method" style={link}>
+                how our method works
+              </Link>
+              . If it&apos;s urgent, reply to this email or call{" "}
+              <Link href="tel:+16507168403" style={link}>
+                650-716-8403
+              </Link>
+              .
+            </Text>
+            <Text style={{ ...text, margin: 0 }}>
+              Talk soon,
+              <br />
+              {SITE.founderName}
+              <br />
+              Shortest Path Consulting
+            </Text>
+          </Section>
+
+          <Section style={{ padding: "0 32px 24px" }}>
+            <Hr style={{ borderColor: "#C3C7CB", margin: "0 0 16px" }} />
+            <Text style={{ color: "#3A3A3A", fontSize: "13px", lineHeight: "20px", margin: 0 }}>
+              Shortest Path Consulting, Silicon Valley, California
+            </Text>
+          </Section>
+        </Container>
+      </Body>
     </Html>
   );
-};
+}

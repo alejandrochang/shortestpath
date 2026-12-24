@@ -1,11 +1,9 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type SendMailOptions } from "nodemailer";
 
-export async function sendMail(
-  to: string,
-  subject: string,
-  text?: string,
-  html?: string
-) {
+type Mail = Pick<SendMailOptions, "to" | "subject" | "text" | "html" | "attachments">;
+
+/** Throws when sending fails, so a failed send is never reported as a success. */
+export async function sendMail(mail: Mail) {
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
@@ -14,18 +12,8 @@ export async function sendMail(
     },
   });
 
-  const mailOptions = {
-    from: process.env.GMAIL_USER,
-    to,
-    subject,
-    text,
-    html,
-  };
-
-  try {
-    await transporter.sendMail(mailOptions);
-    console.log("Email sent successfully");
-  } catch (error) {
-    console.error("Error sending email:", error);
-  }
+  await transporter.sendMail({
+    from: { name: "Shortest Path Consulting", address: process.env.GMAIL_USER ?? "" },
+    ...mail,
+  });
 }
