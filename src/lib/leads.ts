@@ -11,10 +11,10 @@ export const LEAD_SOURCES = leadSource.enumValues;
 /** "Became a client" is set only by the button that also creates the client. */
 export const EDITABLE_STATUSES = LEAD_STATUSES.filter((status) => status !== "Became a client");
 export const LEAD_SORTS = { due: "Due first", newest: "Newest first", company: "Company A to Z" };
-export const LOG_KINDS = ["Note", "Message sent", "Reply received"] as const;
+export const LOG_KINDS = ["Note", "Message sent", "Reply received", "Conversation"] as const;
 
 const DAYS_BETWEEN_MESSAGES = 7;
-const FOLLOW_UPS = 2;
+export const FOLLOW_UPS = 2;
 
 type LeadStatus = (typeof LEAD_STATUSES)[number];
 type NewLead = Omit<typeof leads.$inferInsert, "id" | "createdAt" | "status" | "clientId" | "followUps" | "lastContactOn">;
@@ -85,10 +85,10 @@ export function addLeads(input: NewLead[], createdBy: string, { save = true } = 
   return db().transaction(async (tx) => {
     // One at a time, so importing a file twice at once can't add it twice.
     await tx.execute(sql`select pg_advisory_xact_lock(7202)`);
-    const [existing, clientEmails] = await Promise.all([
-      tx.select({ company: leads.company, contactName: leads.contactName, email: leads.email }).from(leads),
-      tx.select({ email: clients.email }).from(clients),
-    ]);
+    const existing = await tx
+      .select({ company: leads.company, contactName: leads.contactName, email: leads.email })
+      .from(leads);
+    const clientEmails = await tx.select({ email: clients.email }).from(clients);
     const person = (lead: Pick<NewLead, "company" | "contactName">) => `${lower(lead.company)}\n${lower(lead.contactName)}`;
     const emails = new Set([...existing, ...clientEmails].map(({ email }) => lower(email)).filter(Boolean));
     const people = new Set(existing.map(person));
@@ -123,6 +123,11 @@ export function logLead(id: string, kind: (typeof LOG_KINDS)[number], body: stri
       await tx
         .update(leads)
         .set({ status: "Replied", lastContactOn: now, nextStep: "Offer two call times", dueOn: addDays(now, 1) })
+        .where(eq(leads.id, id));
+    } else if (kind === "Conversation") {
+      await tx
+        .update(leads)
+        .set({ status: "Replied", lastContactOn: now, nextStep: "Follow up on the conversation", dueOn: addDays(now, 1) })
         .where(eq(leads.id, id));
     } else {
       // Messages after a reply are a conversation, not follow-ups.

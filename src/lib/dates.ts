@@ -1,5 +1,5 @@
-/** Due dates follow California time, wherever the server runs. */
-const TIME_ZONE = "America/Los_Angeles";
+/** Dates follow California time, wherever the server runs. */
+export const TIME_ZONE = "America/Los_Angeles";
 
 /** Today as YYYY-MM-DD. */
 export function today() {
@@ -10,6 +10,12 @@ export function addDays(day: string, days: number) {
   const date = new Date(`${day}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
+}
+
+/** The Monday of the week that contains this day. */
+export function startOfWeek(day: string) {
+  const weekday = new Date(`${day}T00:00:00Z`).getUTCDay();
+  return addDays(day, -((weekday + 6) % 7));
 }
 
 /** "2026-12-24" becomes "Dec 24", with the year added when it isn't this year. */
