@@ -4,6 +4,7 @@ import { requireAdmin } from "@/auth";
 import { formatDateTime } from "@/lib/dates";
 import { getRequest, PRIORITIES, REQUEST_TYPES, STATUSES } from "@/lib/requests";
 import { Field, SelectField } from "../../../components/Field";
+import History from "../../../components/History";
 import SubmitButton from "../../../components/SubmitButton";
 import { addNote, updateRequest } from "../actions";
 
@@ -74,19 +75,7 @@ export default async function RequestPage({
                 <SubmitButton className="button-ink">Add note</SubmitButton>
               </div>
             </form>
-            <ol className="mt-6">
-              {history.map((entry) => (
-                <li key={entry.id} className="border-t border-steel py-3.5">
-                  <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
-                    {entry.kind === "Status change" && <strong className="font-semibold">Status: </strong>}
-                    {entry.body}
-                  </p>
-                  <p className="mt-0.5 text-[15px] text-graphite">
-                    {entry.createdBy}, {formatDateTime(entry.createdAt)}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <History entries={history} />
           </section>
         </div>
 

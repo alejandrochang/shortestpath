@@ -3,6 +3,9 @@ const DOTS: Record<string, string> = {
   "In progress": "bg-ink",
   "Waiting on client": "border-2 border-ink",
   Closed: "bg-steel",
+  "To contact": "bg-orange",
+  Contacted: "border-2 border-ink",
+  Replied: "bg-ink",
 };
 
 export default function StatusLabel({ status }: { status: string }) {
