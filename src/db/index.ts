@@ -10,7 +10,7 @@ let database: NodePgDatabase<typeof schema> | undefined;
 export function db() {
   if (!database) {
     if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+    const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5, connectionTimeoutMillis: 8000 });
     attachDatabasePool(pool);
     database = drizzle(pool, { schema, casing: "snake_case" });
   }

@@ -15,6 +15,7 @@ export default {
       steel: "#C3C7CB",
       slate: "#8B9095",
       orange: "#FF4F00",
+      rust: "#A8390B",
     },
     extend: {
       fontFamily: {
