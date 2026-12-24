@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import CallToAction from "./components/CallToAction";
-import JudgmentSlider from "./components/JudgmentSlider";
-import ProcessExplorer from "./components/ProcessExplorer";
-import { SITE } from "./site";
+import CallToAction from "../components/CallToAction";
+import JudgmentSlider from "../components/JudgmentSlider";
+import ProcessExplorer from "../components/ProcessExplorer";
+import { SITE } from "../site";
 
 const QASA = [
   { step: "Quantify", text: "Measure where the time and money really go, and put a number on the bottleneck." },
