@@ -2,20 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  body {
+    @apply flex min-h-screen flex-col bg-mist font-sans text-base tracking-[-0.01em] text-ink;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  main {
+    @apply flex-1;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme("colors.orange");
+    outline-offset: 3px;
+  }
+
+  .bg-orange :focus-visible {
+    outline-color: theme("colors.ink");
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* 4vw gutters, with content capped at 1440px on very wide screens. */
+  .gutter {
+    padding-inline: max(4vw, 1.25rem, calc((100vw - 1440px) / 2));
+  }
+
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-md px-[22px] font-semibold tracking-[-0.01em] transition-colors;
+  }
+
+  .button-orange {
+    @apply button bg-orange text-ink hover:bg-white;
+  }
+
+  .button-ink {
+    @apply button bg-ink text-white hover:bg-graphite;
+  }
+
+  .text-link {
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:decoration-orange;
+  }
+}
+
+/* Judgment slider: --value is the position, from 0% to 100%. */
+.judgment-slider {
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: grab;
+}
+
+.judgment-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    theme("colors.orange") var(--value),
+    theme("colors.graphite") var(--value)
+  );
+}
+
+.judgment-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    theme("colors.orange") var(--value),
+    theme("colors.graphite") var(--value)
+  );
+}
+
+.judgment-slider:active {
+  cursor: grabbing;
+}
+
+.judgment-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: theme("colors.orange");
+}
+
+.judgment-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: theme("colors.orange");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

@@ -1,317 +1,174 @@
-"use client";
-import Navbar from "./components/Navbar";
-import Container from "./components/CardContainer";
-import useMobile from "./hooks/useMobile";
-import ContactForm from "./components/ContactForm";
-import { useEffect, useState } from "react";
-import Footer from "./components/Footer";
+import Image from "next/image";
+import Link from "next/link";
+import CallToAction from "./components/CallToAction";
+import JudgmentSlider from "./components/JudgmentSlider";
+import ProcessExplorer from "./components/ProcessExplorer";
+import { SITE } from "./site";
+
+const QASA = [
+  { step: "Quantify", text: "Measure where the time and money really go, and put a number on the bottleneck." },
+  { step: "Atomize", text: "Break the bottleneck into small tasks, and mark which ones need judgment." },
+  { step: "Standardize", text: "Agree on one right way to do each task, and drop the tasks nobody needs." },
+  { step: "Automate", text: "Build the simplest tool that does each task well, and send unclear cases to a person." },
+];
+
+const INDUSTRIES = [
+  { name: "Insurance", text: "Claims wait while someone builds the file by hand." },
+  { name: "Logistics", text: "Dispatchers spend the day chasing late loads by phone." },
+  { name: "Lending", text: "Applications stall while income gets checked line by line." },
+  { name: "Healthcare administration", text: "Authorizations sit in a queue for missing details." },
+  { name: "Software companies", text: "Every new customer needs a week of manual data cleanup." },
+  { name: "Private equity portfolios", text: "Monthly reports arrive late, each in a different format." },
+];
+
+const OFFERS = [
+  {
+    name: "Audit",
+    price: "From $7,500",
+    terms: "Quantify and Atomize, 2-4 weeks",
+    text: "We measure one process, find the bottleneck and break it into tasks.",
+  },
+  {
+    name: "Build",
+    price: "From $40,000",
+    terms: "Standardize and Automate, 6 to 10 weeks",
+    text: "We settle the rules with your team, then build the automations and AI pipelines.",
+  },
+  {
+    name: "Run",
+    price: "Priced after the build",
+    terms: "Based on what you need, cancel anytime",
+    text: "We keep it accurate, then take QASA to the next bottleneck.",
+  },
+];
 
 export default function Home() {
-  const isMobile = useMobile();
-  const largeText = isMobile ? "text-2xl" : "text-4xl";
-  const [loading, setLoading] = useState<boolean>(true);
-
-  useEffect(() => {
-    setLoading(false);
-  }, []);
-
-  const headerStyle: React.CSSProperties = {
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-    fontSize: isMobile ? "40px" : "90px",
-    lineHeight: ".9em",
-  };
-
-  const textContainerStyle: React.CSSProperties = {
-    marginTop: 0,
-    marginBottom: 0,
-    fontSize: "57px",
-    maxWidth: isMobile ? '100%' : "425px",
-    padding: isMobile ? "1rem 0" : "2.5rem",
-  };
-
-  const excellenceText: React.CSSProperties = {
-    marginRight: isMobile ? 0 : '65px',
-    maxWidth: isMobile ? 'inherit' : '525px',
-  };
-
-  const titleStyle: React.CSSProperties = {
-    letterSpacing: "-.04em",
-    textTransform: "uppercase",
-    fontSize: isMobile ? "30px" : "59px",
-    fontWeight: 700,
-    lineHeight: "83%",
-    justifyContent: "center",
-    display: "flex",
-    alignItems: "center",
-    flexDirection: "column",
-    padding: isMobile ? "0px" : "60px",
-    marginBottom: isMobile ? "0px" : "50px",
-    marginTop: isMobile ? "0px" : "50px",
-  };
-
-  const subtitleStyle: React.CSSProperties = {
-    letterSpacing: "-0.04em",
-    textTransform: "uppercase",
-    fontSize: isMobile ? '48px' : "51px",
-    fontWeight: 700,
-    lineHeight: "83%",
-    marginBottom: "24px",
-    background: "-webkit-linear-gradient(#3F4337, #6E8787)",
-    WebkitBackgroundClip: "text",
-    WebkitTextFillColor: "transparent",
-  };
-
-  const footerTitleStyle: React.CSSProperties = {
-    fontSize: isMobile ? '50px' : "80px",
-    width: isMobile ? "100%" : "525px",
-  };
-
-  const mobileStyle = isMobile ? `width: 100vw;` : `width: 100%;`;
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="loader"></div>
-      </div>
-    );
-  }
-
   return (
-    <div
-      className={`text-white grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen font-[family-name:var(--font-geist-sans)] ${mobileStyle}`}
-    >
-      <Navbar isMobile={isMobile} />
-      <main
-        className="flex flex-col row-start-2"
-        style={{ height: "100%", width: "100vw", marginBottom: '15px' }}
-      >
-        <Container
-          backgroundColor={"#2C2F3A"}
-          style={{ marginTop: "50px", height: "600px" }}
-        >
-          <div className="w-full text-center" style={headerStyle}>
-            <h2
-              className={`${largeText} font-bold mb-10`}
-              style={{
-                maxWidth: "970px",
-                fontSize: isMobile ? "45px" : "90px",
-                lineHeight: 0.9,
-              }}
-            >
-              YOUR GROWTH STORY STARTS HERE.
+    <main>
+      <section className="gutter pt-8">
+        <div className="mb-8 grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_460px]">
+          <h1 className="text-display font-medium">
+            Find the bottleneck.
+            <br />
+            Fix the process.
+            <br />
+            Then automate it.
+          </h1>
+          <div className="max-w-[560px] pt-1">
+            <p className="text-lg leading-7">
+              We find what slows your company down, measure what it costs you, and
+              start with the fix that pays back the most. Then we build the
+              automations and AI pipelines to remove it.
+            </p>
+            <Link href="/book" className="button-orange mt-[18px]">
+              Book a call
+            </Link>
+          </div>
+        </div>
+        <ProcessExplorer />
+      </section>
+
+      <section className="gutter py-16 lg:py-[88px]">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-title font-medium">
+              Good solutions come
+              <br />
+              from good processes
             </h2>
-            <div className="flex justify-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-              <a href="#contact">
-                <button
-                  type="button"
-                  className="text-black bg-white hover:french-gray focus:ring-4 focus:outline-none focus:#6E8787 font-medium rounded-lg text-sm px-4 py-2 text-center dark:bg-black-600 dark:hover:black dark:focus:black"
-                  style={{ borderRadius: "100px" }}
-                >
-                  {"Get in Touch"}
-                </button>
-              </a>
-            </div>
-            <p
-              className={`mb-5 text-sm leading-relaxed`}
-              style={isMobile ? { marginTop: "24px" } : {}}
-            >
-              Delivering tailored technical solutions, streamlining operations,
-              and driving business growth. 🚀
+            <p className="mt-4 text-lg leading-7">
+              Our simple philosophy:
             </p>
           </div>
-        </Container>
-        <Container
-          backgroundColor={"white"}
-          style={{ marginTop: isMobile ? 0 : "50px" }}
-        >
-          <div id="who-we-are">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 gap-y-30 text-black">
-              <div style={titleStyle}>
-                Software Engineering Consulting Agency
-                <span
-                  style={{
-                    background: "-webkit-linear-gradient(#CAC9CF, #2C2F3A)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
-                  Specializing In Building Products.
-                </span>
-              </div>
-              <div
-                style={{
-                  fontSize: "16px",
-                  justifyContent: "center",
-                  display: "flex",
-                  alignItems: "center",
-                  padding: isMobile ? "0px" : "50px",
-                  marginBottom: isMobile ? "24px" : "0px",
-                }}
-              >
-                Struggling to bring your software ideas to life? Need expert
-                guidance to build robust and scalable products? You&apos;re not
-                alone. We collaborate with CTOs, Product Managers, and
-                Development Teams across the globe to tackle these challenges
-                with cutting-edge software engineering solutions.
-                <br />
-                <br />
-                Our agency specializes in end-to-end software development, from
-                initial concept to final deployment. We have extensive
-                experience in various industries including finance,
-                social-media, healthcare, education, and more.
-                <br />
-                <br />
-                Based in the heart of Silicon Valley, we are at the cutting edge
-                of technnology innovation. Our dedicated engineers are always
-                ready to assist you. We are committed to driving innovation and
-                delivering high-quality software products for you and your
-                company.
-              </div>
+          <Link href="/method" className="text-link mb-0.5">
+            How each step works
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {QASA.map(({ step, text }) => (
+            <div key={step} className="border-t-2 border-ink pt-4">
+              <h3 className="text-2xl font-semibold tracking-[-0.03em]">{step}</h3>
+              <p className="mt-1.5 leading-[25px]">{text}</p>
             </div>
-            <div
-              className="grid grid-cols-1 md:grid-cols-5 gap-20 text-black"
-              style={{ rowGap: ".5rem" }}
-            >
-              <div className="md:col-span-3">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  className="w-full"
-                  style={{ borderRadius: isMobile ? "none" : "0 35% 35% 0" }}
-                >
-                  <source src="/designslife.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div
-                className="md:col-span-2 text-left flex flex-col justify-center"
-                id="values"
-              >
-                <div style={textContainerStyle}>
-                  <h3
-                    className="text-xl font-bold mb-2 text-black"
-                    style={subtitleStyle}
-                  >
-                    Bringing Your Vision To Life
-                  </h3>
-                  <p className="text-sm">
-                    Vision is how products are born and how they evolve from a
-                    conception to a reality. Our team has a keen eye for design.
-                    We push the boundaries of vision while still being
-                    pragmatic! We believe that great design is a crucial
-                    component of a user experience and ultimately telling a
-                    branding story. We strive to create interfaces that are both
-                    intuitive and aesthetically pleasing. From the initial
-                    concept to the final product, our design process is
-                    meticulous and detail-oriented, guaranteeing that your
-                    vision is brought to life with precision and creativity.
-                  </p>
-                </div>
-              </div>
-              <div
-                className="md:col-span-2 text-left flex flex-col justify-center"
-                style={{
-                  display: "flex",
-                  flexDirection: isMobile ? 'column-reverse' : "row",
-                  justifyContent: "flex-end",
-                  alignItems: "center",
-                  width: isMobile ? '100%' : '100vw',
-                }}
-              >
-                <div style={{ ...textContainerStyle, ...excellenceText }} className="md:col-span-2">
-                  <h3
-                    className="text-xl font-bold mb-2 text-black"
-                    style={subtitleStyle}
-                  >
-                    Driven by Excellence, Powered by Passion
-                  </h3>
-                  <p className="text-sm mb-5">
-                    We are technologically agnostic. Our expertise spans across
-                    various domains including Frontend, Backend, AI tooling,
-                    design, and more. We leverage our expertise to create
-                    solutions that drive real-business solutions - not just
-                    short-term bandages to bigger business problems. Our company
-                    is committed to delivering exceptional software solutions
-                    with precision, reliability, and unwavering attention to
-                    detail, ensuring that every project is executed with the
-                    highest standards of excellence and integrity.
-                  </p>
-                </div>
-                <div className="md:col-span-3">
-                  <video
-                    autoPlay
-                    muted
-                    loop
-                    className="w-full"
-                    style={{ borderRadius: isMobile ? "none" : "35% 0% 0% 35%" }}
-                  >
-                    <source src="/coder.mp4" type="video/mp4" />
-                  </video>
-                </div>
-              </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="gutter bg-white py-16 lg:py-[88px]">
+        <div className="mb-[42px] grid items-end gap-x-14 gap-y-4 md:grid-cols-2">
+          <h2 className="text-title font-medium">AI only where it earns its place</h2>
+          <p className="leading-[25px]">
+            After years of workarounds, simple rules get buried in how people do
+            the work. We find the steps that follow the same rule every time and
+            turn them into automations you can predict. AI handles only what
+            varies. Your team stops forcing work through by hand and gets back to
+            what matters: human connection. Drag the slider to see
+            examples of how we evaluate a task.
+          </p>
+        </div>
+        <JudgmentSlider />
+      </section>
+
+      <section className="gutter py-16 lg:py-[88px]">
+        <h2 className="text-title font-medium">
+          Every industry has a step
+          <br />
+          where everything waits
+        </h2>
+        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {INDUSTRIES.map(({ name, text }) => (
+            <div key={name} className="rounded-xl bg-white p-[26px] pt-[22px] transition-colors duration-200 hover:bg-orange">
+              <h3 className="text-xl font-semibold tracking-[-0.02em]">{name}</h3>
+              <p className="mt-1.5 leading-[25px]">{text}</p>
             </div>
-            <div className={`grid grid-cols-1 md:grid-cols-5 ${isMobile ? 'gap-5' : 'gap-20'} text-black`}>
-              <div className="md:col-span-3">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  className="w-full"
-                  style={{ borderRadius: isMobile ? "none" : "0 35% 35% 0" }}
-                >
-                  <source src="/handshake.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div className="md:col-span-2 text-left flex flex-col justify-center">
-                <div style={textContainerStyle}>
-                  <h3
-                    className="text-xl font-bold mb-2 text-black"
-                    style={subtitleStyle}
-                  >
-                    Partnership with Integrity
-                  </h3>
-                  <p className="text-sm">
-                    We believe in building transparent, mutually beneficial
-                    partnerships. Our approach is simple: we only engage with
-                    companies where we can offer real value and drive meaningful
-                    results. We are committed to understanding your needs and
-                    delivering solutions that align with your goals, ensuring
-                    that both parties grow and succeed together. If we cant
-                    bring significant benefit to your business, we will be
-                    upfront about it—our focus is on creating partnerships that
-                    are truly beneficial, not just transactional.
-                  </p>
-                </div>
-              </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="gutter bg-white py-16 lg:py-[88px]">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-title font-medium">Three ways to work with us</h2>
+          <Link href="/services" className="text-link mb-2">
+            See what&apos;s included
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {OFFERS.map(({ name, price, terms, text }) => (
+            <div key={name} className="rounded-xl bg-mist p-7 pt-[26px]">
+              <h3 className="text-xl font-medium tracking-[-0.02em]">{name}</h3>
+              <p className="mt-2 text-subtitle font-medium">{price}</p>
+              <p className="mt-2.5 font-semibold tracking-[-0.01em]">{terms}</p>
+              <p className="mt-2.5 leading-[25px]">{text}</p>
             </div>
-          </div>
-        </Container>
-        <Container
-          backgroundColor="#fafafa"
-          style={{ minHeight: isMobile ? '550px' : "650px", paddingBottom: "0px" }}
-        >
-          <h3
-            className="text-xl font-bold mb-2 text-black"
-            style={{ ...subtitleStyle, ...footerTitleStyle }}
-            id="contact"
-          >
-            <span
-              style={{
-                background: "-webkit-linear-gradient(#CAC9CF, #2C2F3A)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Ready to get started
-            </span>
-          </h3>
-          <ContactForm isMobile={isMobile} />
-        </Container>
-      </main>
-      <Footer />
-    </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="gutter grid items-start gap-x-14 gap-y-8 py-16 md:grid-cols-[200px_1fr] lg:py-[88px]">
+        <Image
+          src="/alejandro-chang.jpg"
+          alt={SITE.founderName}
+          width={200}
+          height={200}
+          className="rounded-xl"
+        />
+        <div className="max-w-[680px]">
+          <h2 className="text-title font-medium">
+            You work with the
+            <br />
+            person who builds it
+          </h2>
+          <p className="mt-4 leading-[25px]">
+            {SITE.founderName} runs Shortest Path from Silicon Valley. He has
+            extensive experience with AI infrastructure and processes, social
+            media at companies such as TikTok, and fintech products that process
+            billions of dollars in payments. He has also built software for healthcare and education.
+          </p>
+          <p className="mt-4 leading-[25px]">{SITE.founderHighlight}</p>
+        </div>
+      </section>
+
+      <CallToAction />
+    </main>
   );
 }

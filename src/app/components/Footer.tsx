@@ -1,25 +1,16 @@
-import React from 'react';
+import { SITE } from "../site";
+import Logo from "./Logo";
 
-const Footer: React.FC = () => {
+export default function Footer() {
   return (
-    <footer style={footerStyle}>
-      <p>&copy; {new Date().getFullYear() - 1} Shortest Path Consulting</p>
+    <footer className="gutter flex flex-col gap-4 bg-ink py-8 text-white md:flex-row md:items-center md:justify-between">
+      <p className="flex items-center gap-[13px] font-semibold">
+        <Logo className="h-8 w-[43px]" />
+        Shortest Path Consulting
+      </p>
+      <p>Silicon Valley, California</p>
+      <p>{SITE.email}</p>
+      <p>© {new Date().getFullYear()} Shortest Path Consulting</p>
     </footer>
   );
-};
-
-const footerStyle: React.CSSProperties = {
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-  padding: '1rem',
-  backgroundColor: '#2C2F3A',
-  color: '#fff',
-  position: 'fixed',
-  zIndex: '-1',
-  bottom: 0,
-  width: '100%',
-  height: '2.5rem',
-};
-
-export default Footer;
+}
