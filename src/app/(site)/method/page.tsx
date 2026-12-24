@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import CallToAction from "../components/CallToAction";
-import Ruler from "../components/Ruler";
+import CallToAction from "../../components/CallToAction";
+import Ruler from "../../components/Ruler";
 
 export const metadata: Metadata = {
   title: "Method | Shortest Path Consulting",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CallToAction from "../components/CallToAction";
+import CallToAction from "../../components/CallToAction";
 
 export const metadata: Metadata = {
   title: "Services | Shortest Path Consulting",
