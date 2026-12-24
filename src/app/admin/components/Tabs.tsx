@@ -9,7 +9,7 @@ interface Tab {
 
 export default function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
   return (
-    <nav aria-label={label} className="grid grid-cols-2 gap-1.5 md:grid-cols-5">
+    <nav aria-label={label} className={`grid grid-cols-2 gap-1.5 ${tabs.length > 5 ? "md:grid-cols-3 lg:grid-cols-6" : "md:grid-cols-5"}`}>
       {tabs.map(({ label, href, total, active }) => (
         <Link
           key={label}

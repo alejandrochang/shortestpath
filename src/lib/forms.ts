@@ -1,3 +1,5 @@
+import { isWebAddress } from "./lead-import";
+
 /** Readers for submitted admin forms. They throw when a value could only come from a tampered form. */
 export function text(form: FormData, name: string, max = 200) {
   const value = form.get(name);
@@ -34,4 +36,11 @@ export function wholeNumber(form: FormData, name: string) {
   if (!value) return null;
   if (!/^\d{1,9}$/.test(value)) throw new Error(`${name} is not valid`);
   return Number(value);
+}
+
+export function webAddress(form: FormData, name: string) {
+  const value = text(form, name, 2000);
+  if (!value) return null;
+  if (!isWebAddress(value)) throw new Error(`${name} is not valid`);
+  return value;
 }

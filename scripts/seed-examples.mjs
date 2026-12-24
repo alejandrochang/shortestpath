@@ -1,4 +1,4 @@
-// Adds made-up clients and requests to the local database only.
+// Adds made-up clients, requests and leads to the local database only.
 import { existsSync } from "node:fs";
 import pg from "pg";
 
@@ -26,11 +26,18 @@ const REQUESTS = [
   ["priya@harborline.example", "Claims wait two days for file setup", "Work piles up in one team", "New", "High", "Reply to Priya Nair", 1, 1],
 ];
 
+// company, city, contact, role, signal, status, next step, due in days, last contact days ago
+const LEADS = [
+  ["Northgate Title", "Oakland", "Marcus Bell", "VP of operations", "Hiring three more people to retype closing documents", "To contact", "Send first message", 0, null],
+  ["Cobalt Claims Partners", "San Jose", "Owen Hart", "Founder", "Claims reports are typed up by hand", "Replied", "Offer two call times", 4, 2],
+  ["Meridian Cold Chain", "Sacramento", "Ruth Adeyemi", "COO", "Dispatch still runs on shared spreadsheets", "Contacted", "Follow up", 5, 3],
+];
+
 const db = new pg.Client({ connectionString: url });
 await db.connect();
 const { rows } = await db.query("select 1 from clients where email like '%.example' limit 1");
 if (rows.length) {
-  console.log("The examples are already there.");
+  console.log("The example clients and requests are already there.");
 } else {
   await db.query("begin");
   for (const client of CLIENTS) {
@@ -51,5 +58,22 @@ if (rows.length) {
   }
   await db.query("commit");
   console.log(`Added ${CLIENTS.length} clients and ${REQUESTS.length} requests.`);
+}
+const { rows: leads } = await db.query("select 1 from leads where email like '%.example' limit 1");
+if (leads.length) {
+  console.log("The example leads are already there.");
+} else {
+  for (const lead of LEADS) {
+    const email = `${lead[2].split(" ")[0].toLowerCase()}@${lead[0].split(" ")[0].toLowerCase()}.example`;
+    await db.query(
+      `with l as (
+         insert into leads (company, city, contact_name, contact_role, signal, status, next_step, due_on, last_contact_on, email)
+         values ($1, $2, $3, $4, $5, $6, $7, (now() at time zone 'America/Los_Angeles')::date + $8::int,
+           (now() at time zone 'America/Los_Angeles')::date - $9::int, $10) returning id)
+       insert into activity (lead_id, body, created_by) select id, 'Lead added.', 'Example' from l`,
+      [...lead, email]
+    );
+  }
+  console.log(`Added ${LEADS.length} leads.`);
 }
 await db.end();
