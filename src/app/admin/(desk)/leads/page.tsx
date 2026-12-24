@@ -4,10 +4,13 @@ import { BAY_AREA } from "@/lib/areas";
 import { formatDay } from "@/lib/dates";
 import { countLeads, LEAD_SORTS, LEAD_STATUSES, listCities, listLeads, parseLeadFilters } from "@/lib/leads";
 import type { SearchParams } from "@/lib/search";
+import { getLeadProgress } from "@/lib/weekly";
 import DueDate from "../../components/DueDate";
 import FilterForm from "../../components/FilterForm";
+import RepliesBySource from "../../components/RepliesBySource";
 import StatusLabel from "../../components/StatusLabel";
 import Tabs from "../../components/Tabs";
+import WeeklyProgress from "../../components/WeeklyProgress";
 
 const COLUMNS = ["Lead", "Contact", "Status", "Next step", "Last contact"];
 
@@ -15,7 +18,12 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   await requireAdmin();
   const params = await searchParams;
   const filters = parseLeadFilters(params);
-  const [rows, counts, cities] = await Promise.all([listLeads(filters), countLeads(), listCities()]);
+  const [rows, counts, cities, progress] = await Promise.all([
+    listLeads(filters),
+    countLeads(),
+    listCities(),
+    getLeadProgress(),
+  ]);
 
   const query = (status: string) => {
     const entries = Object.entries({ ...filters, status }).filter(
@@ -54,7 +62,9 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         </p>
       )}
 
-      <div className="mt-6 rounded-xl bg-ink p-3 text-white sm:p-5">
+      <WeeklyProgress {...progress} />
+
+      <div className="mt-4 rounded-xl bg-ink p-3 text-white sm:p-5">
         <Tabs label="Status" tabs={tabs} />
 
         <div className="mt-3.5 flex flex-wrap gap-2 text-ink">
@@ -142,6 +152,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
           )}
         </div>
       </div>
+
+      <RepliesBySource sources={progress.sources} />
     </main>
   );
 }

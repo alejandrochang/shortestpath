@@ -69,8 +69,13 @@ if (leads.length) {
       `with l as (
          insert into leads (company, city, contact_name, contact_role, signal, status, next_step, due_on, last_contact_on, email)
          values ($1, $2, $3, $4, $5, $6, $7, (now() at time zone 'America/Los_Angeles')::date + $8::int,
-           (now() at time zone 'America/Los_Angeles')::date - $9::int, $10) returning id)
-       insert into activity (lead_id, body, created_by) select id, 'Lead added.', 'Example' from l`,
+           (now() at time zone 'America/Los_Angeles')::date - $9::int, $10) returning id, last_contact_on, status)
+       insert into activity (lead_id, kind, body, created_by, created_at)
+       select id, 'Note'::activity_kind, 'Lead added.', 'Example', now() - interval '5 days' from l
+       union all
+       select id, 'Message sent', 'Message sent.', 'Example', last_contact_on + time '20:00' from l where last_contact_on is not null
+       union all
+       select id, 'Reply received', 'Reply received.', 'Example', last_contact_on + time '21:00' from l where status = 'Replied'`,
       [...lead, email]
     );
   }

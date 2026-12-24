@@ -6,7 +6,7 @@ export const requestStatus = pgEnum("request_status", ["New", "In progress", "Wa
 export const priority = pgEnum("priority", ["Urgent", "High", "Normal", "Low"]);
 export const leadStatus = pgEnum("lead_status", ["To contact", "Contacted", "Replied", "Not now", "Became a client"]);
 export const leadSource = pgEnum("lead_source", ["Network", "Outbound", "Partner", "Content", "Other"]);
-export const activityKind = pgEnum("activity_kind", ["Note", "Status change", "Message sent", "Reply received"]);
+export const activityKind = pgEnum("activity_kind", ["Note", "Status change", "Message sent", "Reply received", "Conversation"]);
 
 const id = uuid().primaryKey().defaultRandom();
 const createdAt = timestamp({ withTimezone: true }).notNull().defaultNow();

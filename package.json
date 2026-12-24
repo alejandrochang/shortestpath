@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "db:local": "pglite-server --db=./.pglite --port=5433 --max-connections=10",
+    "db:local": "pglite-server --db=./.pglite --port=5433 --max-connections=50",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "vercel-build": "drizzle-kit migrate && next build",

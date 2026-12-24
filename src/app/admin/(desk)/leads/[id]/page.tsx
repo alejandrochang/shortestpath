@@ -101,7 +101,7 @@ export default async function LeadPage({
                 className="field mt-3 block h-auto w-full py-3"
               />
               <p className="mt-2 text-[15px] text-graphite">
-                Logging a message or reply also updates the status and next step.
+                Logging a message, reply or conversation also updates the status and next step.
               </p>
               <div className="mt-3">
                 <SubmitButton className="button-ink">Add to history</SubmitButton>
