@@ -37,7 +37,11 @@ export default async function RequestPage({
           <section className="rounded-xl bg-white p-6 sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0 [overflow-wrap:anywhere]">
-                <h2 className="text-xl font-semibold">{client.company}</h2>
+                <h2 className="text-xl font-semibold">
+                  <Link href={`/clients/${client.id}`} className="hover:underline">
+                    {client.company}
+                  </Link>
+                </h2>
                 <p className="mt-1">
                   {client.contactName}
                   {client.contactRole && `, ${client.contactRole}`}

@@ -2,16 +2,18 @@ import Link from "next/link";
 import { requireAdmin } from "@/auth";
 import { formatDate } from "@/lib/dates";
 import { countRequests, listRequests, parseFilters, REQUEST_TYPES, SORTS, STATUSES } from "@/lib/requests";
+import type { SearchParams } from "@/lib/search";
 import DueDate from "../../components/DueDate";
 import FilterForm from "../../components/FilterForm";
 import StatusLabel from "../../components/StatusLabel";
+import Tabs from "../../components/Tabs";
 
 const COLUMNS = ["Request", "Client", "Status", "Priority", "Next step", "Received"];
 
 export default async function RequestsPage({
   searchParams,
 }: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: Promise<SearchParams>;
 }) {
   await requireAdmin();
   const filters = parseFilters(await searchParams);
@@ -27,7 +29,12 @@ export default async function RequestsPage({
   const tabs = [
     { label: "All open", status: "", total: counts.open },
     ...STATUSES.map((status) => ({ label: status, status, total: counts.byStatus[status] })),
-  ];
+  ].map(({ label, status, total }) => ({
+    label,
+    total,
+    href: `/requests${query({ status })}`,
+    active: status === filters.status,
+  }));
   const isFiltered = Boolean(filters.q || filters.type);
 
   return (
@@ -42,23 +49,7 @@ export default async function RequestsPage({
       </div>
 
       <div className="mt-6 rounded-xl bg-ink p-3 text-white sm:p-5">
-        <nav aria-label="Status" className="grid grid-cols-2 gap-1.5 md:grid-cols-5">
-          {tabs.map(({ label, status, total }) => {
-            const active = status === filters.status;
-            return (
-              <Link
-                key={label}
-                href={`/requests${query({ status })}`}
-                aria-current={active ? "page" : undefined}
-                className={`flex min-h-[60px] items-center justify-between gap-2 rounded px-3.5 font-semibold transition-colors ${
-                  active ? "bg-orange text-ink" : "bg-graphite hover:bg-slate hover:text-ink"
-                }`}
-              >
-                {label} <span>{total}</span>
-              </Link>
-            );
-          })}
-        </nav>
+        <Tabs label="Status" tabs={tabs} />
 
         <div className="mt-3.5 flex flex-wrap gap-2 text-ink">
           <FilterForm key={filters.status} path="/requests">
@@ -87,7 +78,7 @@ export default async function RequestsPage({
           </FilterForm>
           <a
             href={`/requests/export${query({})}`}
-            className="flex h-12 items-center rounded-md border border-slate px-4 font-medium text-white hover:bg-graphite"
+            className="button-export"
           >
             Export CSV
           </a>

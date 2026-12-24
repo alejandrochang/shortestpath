@@ -6,40 +6,15 @@ import { eq } from "drizzle-orm";
 import { requireAdmin } from "@/auth";
 import { db } from "@/db";
 import { activity, requests } from "@/db/schema";
+import { choice, day, email, required, text } from "@/lib/forms";
 import { createRequest, PRIORITIES, REQUEST_TYPES, STATUSES } from "@/lib/requests";
-
-function text(form: FormData, name: string, max = 200) {
-  const value = form.get(name);
-  return typeof value === "string" ? value.trim().slice(0, max) : "";
-}
-
-function required(form: FormData, name: string) {
-  const value = text(form, name);
-  if (!value) throw new Error(`${name} is required`);
-  return value;
-}
-
-function choice<T extends string>(form: FormData, name: string, options: readonly T[]) {
-  const value = options.find((option) => option === form.get(name));
-  if (!value) throw new Error(`${name} is not valid`);
-  return value;
-}
-
-function day(form: FormData, name: string) {
-  const value = text(form, name);
-  if (!value) return null;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value))) throw new Error(`${name} is not valid`);
-  return value;
-}
 
 export async function addRequest(form: FormData) {
   const { email: createdBy } = await requireAdmin();
-  const email = required(form, "email");
-  if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error("email is not valid");
   const number = await createRequest({
     company: required(form, "company"),
     contactName: required(form, "contactName"),
-    email,
+    email: email(form, "email"),
     type: choice(form, "type", REQUEST_TYPES),
     title: required(form, "title"),
     priority: choice(form, "priority", PRIORITIES),

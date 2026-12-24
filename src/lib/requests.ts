@@ -4,6 +4,7 @@ import { PROBLEMS } from "@/app/site";
 import { db } from "@/db";
 import { activity, clients, priority, requests, requestStatus } from "@/db/schema";
 import { addDays, today } from "./dates";
+import { containing, readParam, type SearchParams } from "./search";
 
 export const REQUEST_TYPES = [
   ...PROBLEMS.map(({ label }) => label),
@@ -123,15 +124,12 @@ export interface RequestFilters {
   sort: keyof typeof SORTS;
 }
 
-type SearchParams = Record<string, string | string[] | undefined>;
-
 export function parseFilters(params: SearchParams): RequestFilters {
-  const get = (key: string) => (typeof params[key] === "string" ? (params[key] as string).trim() : "");
-  const sort = get("sort");
+  const sort = readParam(params, "sort");
   return {
-    status: STATUSES.find((s) => s === get("status")) ?? "",
-    q: get("q").slice(0, 100),
-    type: REQUEST_TYPES.find((t) => t === get("type")) ?? "",
+    status: STATUSES.find((s) => s === readParam(params, "status")) ?? "",
+    q: readParam(params, "q"),
+    type: REQUEST_TYPES.find((t) => t === readParam(params, "type")) ?? "",
     sort: sort in SORTS ? (sort as keyof typeof SORTS) : "due",
   };
 }
@@ -144,7 +142,7 @@ export function listRequests({ status, q, type, sort }: RequestFilters) {
     type ? eq(requests.type, type) : undefined,
   ];
   if (q) {
-    const pattern = `%${q.replace(/[\\%_]/g, "\\$&")}%`;
+    const pattern = containing(q);
     where.push(
       or(
         ilike(requests.title, pattern),
