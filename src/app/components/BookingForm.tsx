@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { PROBLEMS } from "../site";
+import { PROBLEMS, SITE } from "../site";
 
 const FIELDS = [
   { name: "name", label: "Your name", type: "text", autoComplete: "name" },
@@ -10,7 +10,13 @@ const FIELDS = [
   { name: "teamSize", label: "How many people work on this?", type: "text", autoComplete: "off" },
 ];
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "limit" | "error";
+
+const MESSAGES: Partial<Record<Status, string>> = {
+  sent: "Thank you. We'll reply by email to set a time.",
+  limit: `We can't take another request right now. Please email ${SITE.email} instead.`,
+  error: "Your request wasn't sent. Please try again.",
+};
 
 export default function BookingForm() {
   const [problem, setProblem] = useState(PROBLEMS[0].label);
@@ -26,6 +32,7 @@ export default function BookingForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
+      if (response.status === 429) return setStatus("limit");
       if (!response.ok) throw new Error(`Request failed: ${response.status}`);
       form.reset();
       setStatus("sent");
@@ -83,12 +90,12 @@ export default function BookingForm() {
             />
           </label>
         ))}
+        <input name="leaveBlank" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         <button type="submit" disabled={status === "sending"} className="button-orange mt-[18px] min-h-[54px] disabled:opacity-70">
           {status === "sending" ? "Sending..." : "Request a call"}
         </button>
-        <p role="status" className={status === "sent" || status === "error" ? "mt-4" : "sr-only"}>
-          {status === "sent" && "Thank you. We'll reply by email to set a time."}
-          {status === "error" && "Your request wasn't sent. Please try again."}
+        <p role="status" className={MESSAGES[status] ? "mt-4" : "sr-only"}>
+          {MESSAGES[status]}
         </p>
       </div>
     </form>

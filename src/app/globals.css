@@ -27,6 +27,15 @@
     padding-inline: max(4vw, 1.25rem, calc((100vw - 1440px) / 2));
   }
 
+  /* The request desk is narrower than the public site. */
+  .desk {
+    padding-inline: max(4vw, 1.25rem, calc((100vw - 1300px) / 2));
+  }
+
+  .field {
+    @apply h-12 rounded-md border border-slate bg-white px-3.5 text-ink;
+  }
+
   .button {
     @apply inline-flex min-h-12 items-center justify-center rounded-md px-[22px] font-semibold tracking-[-0.01em] transition-colors;
   }
